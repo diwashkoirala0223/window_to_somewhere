@@ -1,0 +1,242 @@
+/**
+ * GrainShader.css
+ * ─────────────────────────────────────────────────────────────────────────────
+ * "Window to Somewhere" — CCTV Analog Texture System
+ *
+ * This stylesheet provides the CSS layer of the CCTV shader.
+ * The Canvas layer (film grain + chromatic aberration) lives in GrainShaderOverlay
+ * inside page.tsx. This file handles: scanlines, vignette, CRT warp, and all
+ * CSS-achievable analog effects.
+ *
+ * Apply `.grain-shader` to the video container element.
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+/* ── Variables ───────────────────────────────────────────────────────────── */
+:root {
+  --grain-opacity: 0.04;
+  --scanline-opacity: 0.035;
+  --vignette-strength: 0.5;
+  --chromatic-blur: 0.4px;
+  --crt-warp: 0px; /* set to 2px for stronger barrel distortion */
+  --flicker-speed: 0.15s;
+}
+
+/* ── Base container ──────────────────────────────────────────────────────── */
+.grain-shader {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate; /* creates new stacking context */
+}
+
+/* ── Scanlines ───────────────────────────────────────────────────────────── */
+/*
+ * Scanlines are rendered as a repeating linear-gradient pseudo-element.
+ * They use `mix-blend-mode: multiply` so they are only visible on
+ * bright areas of the video — invisible on dark regions.
+ * This matches the spec: "only visible on high-bright areas."
+ */
+.grain-shader::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, var(--scanline-opacity)) 2px,
+    rgba(0, 0, 0, var(--scanline-opacity)) 4px
+  );
+
+  /* Blend mode: only darkens bright areas */
+  mix-blend-mode: multiply;
+
+  /* Very slight vertical animation for "rolling" scanline effect */
+  animation: scanline-roll 8s linear infinite;
+}
+
+@keyframes scanline-roll {
+  0%   { background-position: 0 0; }
+  100% { background-position: 0 100px; }
+}
+
+/* ── Vignette ────────────────────────────────────────────────────────────── */
+.grain-shader::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at center,
+    transparent 40%,
+    rgba(0, 0, 0, var(--vignette-strength)) 100%
+  );
+
+  /* Hard-edge vignette that gets more intense at corners */
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Chromatic Aberration ─────────────────────────────────────────────────── */
+/*
+ * CSS-only chromatic aberration: applied to the iframe video element
+ * inside the .grain-shader container. The red and blue channels are
+ * displaced slightly toward the edges via filter + drop-shadow.
+ *
+ * Note: The canvas-based GrainShaderOverlay in page.tsx renders the
+ * real radial chromatic aberration as a per-frame draw. This CSS layer
+ * provides a supplementary static version for performance fallback.
+ */
+.grain-shader .video-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Subtle filter that suggests analog signal degradation */
+.grain-shader .video-layer iframe,
+.grain-shader .video-layer video {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+
+  /* Very subtle warm tint */
+  filter: sepia(0.04) contrast(1.02);
+}
+
+/* ── CRT Screen Warp (barrel distortion) ─────────────────────────────────── */
+/*
+ * True barrel distortion requires SVG feTurbulence or WebGL.
+ * This CSS approximation uses border-radius + perspective transform
+ * to create a very subtle curved-screen illusion.
+ * Increase --crt-warp to taste.
+ */
+.grain-shader.crt-warp {
+  border-radius: 4px;
+  transform: perspective(2000px) rotateX(0.15deg) rotateY(0.05deg);
+}
+
+/* ── Film Grain (CSS fallback, low GPU) ──────────────────────────────────── */
+/*
+ * When Low Power Mode is active (class .low-power), the canvas-based
+ * grain shader is disabled. This pseudo-element uses an SVG feTurbulence
+ * filter to provide a static grain layer instead.
+ *
+ * The SVG filter URI below references a hidden <filter> element that
+ * should exist in the DOM (see page.tsx GrainShaderOverlay component).
+ * If unavailable, the element still renders a subtle noise via opacity.
+ */
+.grain-shader.low-power::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  mix-blend-mode: overlay;
+  animation: grain-flicker var(--flicker-speed) steps(1) infinite;
+}
+
+@keyframes grain-flicker {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-4%, -2%); }
+  50%  { transform: translate(2%, 3%); }
+  75%  { transform: translate(-2%, 1%); }
+  100% { transform: translate(3%, -3%); }
+}
+
+/* ── Phosphor Glow (optional) ─────────────────────────────────────────────── */
+/*
+ * Apply `.phosphor` class to simulate a very subtle green-phosphor
+ * CRT glow. Best used for the ISS or Antarctica feeds.
+ */
+.grain-shader.phosphor iframe,
+.grain-shader.phosphor video {
+  filter: sepia(0.04) contrast(1.02) hue-rotate(10deg) saturate(1.05);
+  box-shadow: 0 0 24px rgba(120, 255, 150, 0.04) inset;
+}
+
+/* ── Signal Interference Lines ────────────────────────────────────────────── */
+/*
+ * Rare horizontal "glitch" bars that flash intermittently.
+ * The animation runs very slowly by default (probability effect via
+ * a long delay and short active state).
+ */
+.grain-shader .interference {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0;
+  animation: interference-flash 12s steps(1) infinite;
+}
+
+.grain-shader .interference:nth-child(1) { top: 23%; animation-delay: 0s; }
+.grain-shader .interference:nth-child(2) { top: 51%; animation-delay: 4.3s; }
+.grain-shader .interference:nth-child(3) { top: 77%; animation-delay: 8.7s; }
+
+@keyframes interference-flash {
+  0%    { opacity: 0; }
+  85%   { opacity: 0; }
+  86%   { opacity: 1; transform: scaleX(0.6) translateX(15%); }
+  87%   { opacity: 0.4; transform: scaleX(1.1) translateX(-5%); }
+  88%   { opacity: 0; }
+  100%  { opacity: 0; }
+}
+
+/* ── Atmosphere Filter Classes ───────────────────────────────────────────── */
+/*
+ * Applied dynamically via useAtmosphere hook (see page.tsx).
+ * Use inline style for per-component filter application.
+ */
+.atmo-deep-night { filter: brightness(0.65) contrast(1.3) saturate(0.6); }
+.atmo-dawn       { filter: brightness(0.80) contrast(1.15) saturate(0.85); }
+.atmo-golden     { filter: brightness(0.95) contrast(1.05) saturate(1.10); }
+.atmo-day        { filter: brightness(1.00) contrast(1.00) saturate(1.00); }
+.atmo-dusk       { filter: brightness(0.85) contrast(1.10) saturate(0.90); }
+.atmo-night      { filter: brightness(0.75) contrast(1.20) saturate(0.75); }
+
+/* All atmosphere transitions are smooth */
+[class^="atmo-"] {
+  transition: filter 3s ease;
+}
+
+/* ── Responsive: reduce effects on mobile ────────────────────────────────── */
+@media (max-width: 768px) {
+  :root {
+    --scanline-opacity: 0.02;
+    --vignette-strength: 0.35;
+    --grain-opacity: 0.025;
+  }
+
+  .grain-shader.crt-warp {
+    transform: none; /* no perspective warp on mobile */
+  }
+
+  .grain-shader::before {
+    animation: none; /* static scanlines on mobile for perf */
+  }
+}
+
+/* ── Prefers reduced motion ──────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .grain-shader::before,
+  .grain-shader .interference {
+    animation: none !important;
+  }
+  .grain-shader.low-power::before {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "_meta": {
+    "project": "Window to Somewhere v2.0",
+    "description": "10 curated 'lonely' live stream feeds with full location, audio, and atmospheric metadata",
+    "note": "YouTube IDs may change. Replace with verified live stream IDs. All streams selected for slow cinema aesthetic: minimal human presence, high atmosphere, 'lonely planet' feel."
+  },
+  "feeds": [
+    {
+      "id": "iss",
+      "title": "ISS Live Feed",
+      "subtitle": "Low Earth Orbit",
+      "youtubeId": "H999s0P4Er4",
+      "lat": 0,
+      "lng": 0,
+      "timezone": "UTC",
+      "city": "International Space Station",
+      "country": "LEO / ~408km altitude",
+      "tags": ["space", "orbital", "silence", "zero-g", "overview-effect"],
+      "aestheticNotes": "The ultimate lonely stream. No weather. No sound. The Earth turns below.",
+      "ambientProfile": {
+        "noiseType": "pure-silence",
+        "windFreqHz": 0,
+        "baseFreqHz": 20,
+        "description": "Sub-bass hum of spacecraft systems. Near silence."
+      },
+      "vibeOverride": "deep-night",
+      "resolution": "1080p",
+      "source": "NASA Live",
+      "sourceUrl": "https://www.youtube.com/watch?v=H999s0P4Er4"
+    },
+    {
+      "id": "shibuya",
+      "title": "Shibuya Crossing",
+      "subtitle": "Tokyo, Japan",
+      "youtubeId": "ZDMtdznUMbE",
+      "lat": 35.6595,
+      "lng": 139.7004,
+      "timezone": "Asia/Tokyo",
+      "city": "Tokyo",
+      "country": "Japan",
+      "tags": ["urban", "neon", "density", "rain", "crossing"],
+      "aestheticNotes": "5000 people cross every signal change. Lonely in the crowd.",
+      "ambientProfile": {
+        "noiseType": "urban-brown",
+        "windFreqHz": 120,
+        "baseFreqHz": 80,
+        "description": "City hum, distant trains, rain on concrete."
+      },
+      "resolution": "4K",
+      "source": "Shibuya Live Cam",
+      "sourceUrl": "https://www.youtube.com/watch?v=ZDMtdznUMbE"
+    },
+    {
+      "id": "kyoto-temple",
+      "title": "Fushimi Inari Taisha",
+      "subtitle": "Kyoto, Japan",
+      "youtubeId": "aBi29BSTV38",
+      "lat": 34.9671,
+      "lng": 135.7727,
+      "timezone": "Asia/Tokyo",
+      "city": "Kyoto",
+      "country": "Japan",
+      "tags": ["sacred", "forest", "ancient", "vermillion", "fog"],
+      "aestheticNotes": "Ten thousand torii gates disappearing into cedar forest. Dawn hours especially haunting.",
+      "ambientProfile": {
+        "noiseType": "forest-wind",
+        "windFreqHz": 60,
+        "baseFreqHz": 40,
+        "description": "Cedar wind, distant temple bells, gravel footsteps."
+      },
+      "resolution": "1080p",
+      "source": "Kyoto Live",
+      "sourceUrl": "https://www.youtube.com/watch?v=aBi29BSTV38"
+    },
+    {
+      "id": "svalbard",
+      "title": "Svalbard Observatory",
+      "subtitle": "High Arctic, Norway",
+      "youtubeId": "Ztm3DCCsHwM",
+      "lat": 78.2232,
+      "lng": 15.6469,
+      "timezone": "Arctic/Longyearbyen",
+      "city": "Longyearbyen",
+      "country": "Norway",
+      "tags": ["arctic", "aurora", "isolation", "blizzard", "polar-night"],
+      "aestheticNotes": "The northernmost settlement in the world. During polar night (Oct–Feb), darkness is absolute. Northern lights flicker overhead.",
+      "ambientProfile": {
+        "noiseType": "arctic-wind",
+        "windFreqHz": 180,
+        "baseFreqHz": 30,
+        "description": "Howling sub-zero wind. Ice crystals against glass. Near silence beneath the gale."
+      },
+      "weatherOverride": "Snow",
+      "resolution": "1080p",
+      "source": "Svalbard Live",
+      "sourceUrl": "https://www.youtube.com/watch?v=Ztm3DCCsHwM"
+    },
+    {
+      "id": "new-york",
+      "title": "Times Square",
+      "subtitle": "New York, USA",
+      "youtubeId": "IFjFp8y5MoQ",
+      "lat": 40.7580,
+      "lng": -73.9855,
+      "timezone": "America/New_York",
+      "city": "New York City",
+      "country": "United States",
+      "tags": ["urban", "electric", "neon", "density", "american"],
+      "aestheticNotes": "Billion-dollar billboards. 3 AM here is one of the loneliest places on Earth despite the light.",
+      "ambientProfile": {
+        "noiseType": "urban-electric",
+        "windFreqHz": 140,
+        "baseFreqHz": 60,
+        "description": "Traffic hum, distant sirens, generator drone, rain on asphalt."
+      },
+      "resolution": "4K",
+      "source": "Times Square Alliance",
+      "sourceUrl": "https://www.youtube.com/watch?v=IFjFp8y5MoQ"
+    },
+    {
+      "id": "sahara",
+      "title": "Sahara Desert",
+      "subtitle": "Erg Chebbi, Morocco",
+      "youtubeId": "4N5AKgvnFfI",
+      "lat": 31.1468,
+      "lng": -3.9859,
+      "timezone": "Africa/Casablanca",
+      "city": "Merzouga",
+      "country": "Morocco",
+      "tags": ["desert", "vast", "silence", "dunes", "stars"],
+      "aestheticNotes": "9 million km² of silence. The wind shapes dunes over centuries. Starfield at night is absolute.",
+      "ambientProfile": {
+        "noiseType": "desert-wind",
+        "windFreqHz": 55,
+        "baseFreqHz": 20,
+        "description": "Dry wind over sand. Thermocline hiss. Distant nothing."
+      },
+      "resolution": "1080p",
+      "source": "Sahara Live",
+      "sourceUrl": "https://www.youtube.com/watch?v=4N5AKgvnFfI"
+    },
+    {
+      "id": "iceland-geysir",
+      "title": "Strokkur Geysir",
+      "subtitle": "Golden Circle, Iceland",
+      "youtubeId": "oBb0B6YOm9E",
+      "lat": 64.3107,
+      "lng": -20.3015,
+      "timezone": "Atlantic/Reykjavik",
+      "city": "Geysir Hot Spring Area",
+      "country": "Iceland",
+      "tags": ["volcanic", "primal", "steam", "geothermal", "raw-earth"],
+      "aestheticNotes": "Erupts every 4–8 minutes. The Earth is visibly alive here. Sulphuric steam in −5°C air.",
+      "ambientProfile": {
+        "noiseType": "geothermal-steam",
+        "windFreqHz": 90,
+        "baseFreqHz": 45,
+        "description": "Steam venting. Low sub-bass geological rumble. Arctic wind gusts."
+      },
+      "resolution": "1080p",
+      "source": "Iceland Travel Live",
+      "sourceUrl": "https://www.youtube.com/watch?v=oBb0B6YOm9E"
+    },
+    {
+      "id": "venice-canal",
+      "title": "Grand Canal at Dusk",
+      "subtitle": "Venice, Italy",
+      "youtubeId": "2Y-wd-LfNGc",
+      "lat": 45.4408,
+      "lng": 12.3155,
+      "timezone": "Europe/Rome",
+      "city": "Venice",
+      "country": "Italy",
+      "tags": ["water", "decay", "twilight", "medieval", "sinking"],
+      "aestheticNotes": "A city built on water, slowly returning to it. Acqua alta floods the piazzas. Vaporetti hum past 14th-century facades.",
+      "ambientProfile": {
+        "noiseType": "water-lapping",
+        "windFreqHz": 70,
+        "baseFreqHz": 35,
+        "description": "Canal water against stone. Distant church bells. Seagull cries. Vaporetto engines."
+      },
+      "resolution": "1080p",
+      "source": "Venice Webcam",
+      "sourceUrl": "https://www.youtube.com/watch?v=2Y-wd-LfNGc"
+    },
+    {
+      "id": "antarctica",
+      "title": "McMurdo Station",
+      "subtitle": "Ross Island, Antarctica",
+      "youtubeId": "u5U_i7ZwwKA",
+      "lat": -77.8419,
+      "lng": 166.6863,
+      "timezone": "Antarctica/McMurdo",
+      "city": "McMurdo Station",
+      "country": "Antarctica",
+      "tags": ["polar", "isolation", "white", "research", "extreme"],
+      "aestheticNotes": "The most remote research station on Earth. Population ~250 in summer, ~50 in winter. Six months of continuous daylight, six of dark.",
+      "ambientProfile": {
+        "noiseType": "polar-silence",
+        "windFreqHz": 200,
+        "baseFreqHz": 15,
+        "description": "Blizzard. Absolute wind. The sound of the end of the world."
+      },
+      "weatherOverride": "Snow",
+      "resolution": "720p",
+      "source": "NSF Antarctic Program",
+      "sourceUrl": "https://www.youtube.com/watch?v=u5U_i7ZwwKA"
+    },
+    {
+      "id": "amazon",
+      "title": "Amazon Rainforest Canopy",
+      "subtitle": "Manaus, Brazil",
+      "youtubeId": "ygRNoieAnzI",
+      "lat": -3.1190,
+      "lng": -60.0217,
+      "timezone": "America/Manaus",
+      "city": "Manaus",
+      "country": "Brazil",
+      "tags": ["jungle", "green", "life", "tropical", "primal"],
+      "aestheticNotes": "The lung of the Earth. 10% of all species alive. Howler monkeys at 5 AM. Continuous rainfall.",
+      "ambientProfile": {
+        "noiseType": "tropical-rain",
+        "windFreqHz": 100,
+        "baseFreqHz": 50,
+        "description": "Dense canopy rain. Birdsong. Insect drone. River sounds below."
+      },
+      "weatherOverride": "Rain",
+      "resolution": "1080p",
+      "source": "Amazon Research Institute",
+      "sourceUrl": "https://www.youtube.com/watch?v=ygRNoieAnzI"
+    }
+  ]
+}
